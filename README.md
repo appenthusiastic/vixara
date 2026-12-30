@@ -51,6 +51,8 @@ At the company where you bought vixara.in, keep any email (MX) records and set:
 ## 5. The home page animation
 `src/journey.mjs` draws the scene and holds the step text. `src/assets/journey.js` moves it. It pauses when it is off screen, and does not start by itself for visitors who ask their device for less motion.
 
+The fine-line background (`src/assets/note.svg`) is drawn by `tools/note.py`, which also lists the products and places on the seals. Run it only to change the artwork.
+
 ## 6. Keep it true
 Trade rules are in `src/markets.mjs` and `src/products.mjs`. Check them every month and when an agreement enters into force. Update `factsChecked` in `site.config.json` only after you have checked.
 Ask a native speaker to read the German, French, Spanish and Arabic pages in `src/languages.mjs`.
