@@ -1,0 +1,23 @@
+{
+  "name": "Vixara",
+  "legalName": "",
+  "url": "https://www.vixara.in",
+  "email": "vixaraenterprise@gmail.com",
+  "phone": "",
+  "whatsapp": "",
+  "street": "",
+  "city": "Surat",
+  "region": "Gujarat",
+  "postcode": "",
+  "formEndpoint": "",
+  "searchConsoleToken": "",
+  "bingToken": "",
+  "social": [],
+  "credentials": [
+    { "label": "Importer Exporter Code (IEC)", "number": "", "issuer": "DGFT, Government of India", "checkUrl": "https://www.dgft.gov.in" },
+    { "label": "GSTIN", "number": "", "issuer": "GST Department, India", "checkUrl": "https://services.gst.gov.in/services/searchtp" },
+    { "label": "RCMC", "number": "", "issuer": "", "checkUrl": "" }
+  ],
+  "customDomainReady": false,
+  "factsChecked": "2026-12-30"
+}
