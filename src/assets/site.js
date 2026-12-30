@@ -9,27 +9,45 @@ document.addEventListener('click', e => {
   const b = e.target.closest('.burger');
   if (b) { const n = $('nav.main'), o = n.classList.toggle('open'); b.setAttribute('aria-expanded', o); return; }
   const a = e.target.closest('a[data-product],a[data-dest]');
-  if (a) store.set({ product: a.dataset.product || '', dest: a.dataset.dest || '' });
+  if (a) store.set({ product: a.dataset.product || '', dest: a.dataset.dest || '', spec: a.dataset.spec || '' });
 });
 
 window.vixaraInit = () => {
   $('nav.main')?.classList.remove('open');
-  // Duty and rules checker on the home page
+  // Home page: request box, route, duty check and country threads
+  window.vixaraJourney?.();
   const ck = $('#checker');
   if (ck) {
-    const D = JSON.parse($('#trade-data').textContent), p = $('#ck-product'), d = $('#ck-dest'), out = $('#ck-answer');
+    const D = JSON.parse($('#trade-data').textContent), p = $('#ck-product'), d = $('#ck-dest'), out = $('#ck-answer'), go = $('#ck-go'), ask = $('#ask'), say = $('#ask-out');
+    const pack = parts => parts.map(([h, t]) => { const x = document.createElement('div'), a = document.createElement('h3'), b = document.createElement('p'); a.textContent = h; b.textContent = t; x.append(a, b); return x; });
+    let typed = '';
     const show = () => {
       const pr = D.products.find(x => x.slug === p.value), de = D.destinations.find(x => x.id === d.value);
-      const duty = (pr.dutyNote || {})[de.id] || de.line;
-      const parts = [
+      const duty = (pr.dutyNote || {})[de.id] || de.line, air = pr.slug === 'lab-grown-diamonds-jewellery';
+      out.replaceChildren(...pack([
         [de.status === 'force' ? 'Agreement in force' : 'Agreement not in force yet', de.pact + ' (' + de.since + '). ' + duty],
         ['Product rules: ' + de.name, pr.rules[de.rule] || 'We confirm the product rules for this market with your enquiry.'],
-        ['Indian export side', pr.india + '. HS code to start from: ' + pr.hs + '.']];
-      out.replaceChildren(...parts.map(([h, t]) => { const x = document.createElement('div'), a = document.createElement('h3'), b = document.createElement('p'); a.textContent = h; b.textContent = t; x.append(a, b); return x; }));
+        ['Indian export side', pr.india + '. HS code to start from: ' + pr.hs + '.']]));
+      $('#ck-title').textContent = pr.name + ' to ' + (/^United|^European/.test(de.name) ? 'the ' : '') + de.name;
+      const tx = $$('.j-text');
+      tx[0].textContent = 'First check: ' + pr.check + '. ' + pr.pack;
+      tx[1].textContent = 'The sealed goods travel to the port. Usual route for this product: ' + pr.port + '.' + (air ? ' High-value parcels normally fly, but the steps are the same.' : '');
+      tx[4].textContent = 'Example port: ' + de.port + '. ' + duty;
+      $('#j-port').textContent = de.port;
       $$('.threads g[data-d]').forEach(g => { const on = g.dataset.d === de.id; g.classList.toggle('on', on); g.setAttribute('aria-pressed', on); });
-      const go = $('#ck-go'); go.dataset.product = pr.name; go.dataset.dest = de.name;
+      $('#r-info').replaceChildren(...pack([[de.name, de.pact + ' (' + de.since + '). ' + de.line]]));
+      go.dataset.product = pr.name; go.dataset.dest = de.name;
+      if (typed) go.dataset.spec = typed; else delete go.dataset.spec;
     };
-    p.onchange = d.onchange = show;
+    const has = (text, words) => words.split(',').filter(w => new RegExp('(^|[^a-z0-9])' + w.replace(/[.]/g, '\\.') + '($|[^a-z0-9])').test(text)).sort((a, b) => b.length - a.length)[0];
+    const best = (list, text) => list.map(x => [x, has(text, x.words)]).filter(x => x[1]).sort((a, b) => b[1].length - a[1].length)[0]?.[0];
+    ask.onsubmit = e => { e.preventDefault(); const raw = $('#ask-text').value.trim(); if (!raw) { say.textContent = 'Type a product and a place first, for example: turmeric to Dubai.'; $('#ask-text').focus(); return; }
+      const text = raw.toLowerCase(), pr = best(D.products, text), de = best(D.destinations, text); typed = raw;
+      if (pr) p.value = pr.slug; if (de) d.value = de.id; show();
+      say.textContent = pr && de ? 'Showing ' + pr.name.toLowerCase() + ' to ' + de.name + '. Your words go into the enquiry.' : pr ? 'Product found. Choose the country below, or send the enquiry as you wrote it.' : de ? 'Country found. Choose the closest product below, or send the enquiry as you wrote it.' : 'We could not match that here. Choose below, or press “Ask for a quote” and we will check it.';
+      if (!pr) go.dataset.product = ''; if (!de) go.dataset.dest = '';
+      if (pr && de) { window.vixaraJourneyRestart?.(); $('#journey').scrollIntoView({ block: 'nearest', behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' }); } };
+    p.onchange = d.onchange = () => { typed = ''; show(); };
     $$('.threads g[data-d]').forEach(g => { const pick = () => { d.value = g.dataset.d; show(); }; g.onclick = pick; g.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(); } }; });
     show();
   }
@@ -50,7 +68,7 @@ window.vixaraInit = () => {
   // Enquiry form
   const r = $('#rfq');
   if (r) { const s = store.get();
-    if (s.product && !r.product.value) r.product.value = s.product; if (s.dest && !r.destination.value) r.destination.value = s.dest;
+    if (s.product && !r.product.value) r.product.value = s.product; if (s.dest && !r.destination.value) r.destination.value = s.dest; if (s.spec && !r.spec.value) r.spec.value = s.spec;
     r.onsubmit = async e => { e.preventDefault(); if (r.website.value) return;
       const rows = [['Requirement','type'],['Product','product'],['Quantity','quantity'],['Destination','destination'],['Delivery terms','terms'],['Needed by','date'],['Specification','spec'],['Name','name'],['Company','company'],['Email','email'],['Phone or WhatsApp','phone']]
         .filter(([, k]) => r[k].value.trim()).map(([l, k]) => l + ': ' + r[k].value.trim());

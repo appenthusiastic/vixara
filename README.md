@@ -9,7 +9,7 @@ Edit `site.config.json`:
 |---|---|
 | `legalName` | Name on your GST and IEC records |
 | `email` | The address buyers write to |
-| `customDomainReady` | Set to `true` after the DNS records in step 3 work, so that rebuilds keep the domain file |
+| `customDomain` | The address set in GitHub Pages. Keep it the same as that setting |
 | `phone`, `whatsapp` | With country code, for example `+91...`. The WhatsApp button appears when filled |
 | `street`, `postcode` | Business address |
 | `formEndpoint` | Optional. A form service address (Formspree or similar), so that enquiries are sent straight from the page |
@@ -48,6 +48,9 @@ At the company where you bought vixara.in, keep any email (MX) records and set:
 3. Add real product photos, one real shipment story at a time, and new product pages in `src/products.mjs`.
 4. Get links from places that already know you: export council directory, chamber of commerce, suppliers.
 
-## 5. Keep it true
+## 5. The home page animation
+`src/journey.mjs` draws the scene and holds the step text. `src/assets/journey.js` moves it. It pauses when it is off screen, and does not start by itself for visitors who ask their device for less motion.
+
+## 6. Keep it true
 Trade rules are in `src/markets.mjs` and `src/products.mjs`. Check them every month and when an agreement enters into force. Update `factsChecked` in `site.config.json` only after you have checked.
 Ask a native speaker to read the German, French, Spanish and Arabic pages in `src/languages.mjs`.

@@ -18,6 +18,6 @@
     { "label": "GSTIN", "number": "", "issuer": "GST Department, India", "checkUrl": "https://services.gst.gov.in/services/searchtp" },
     { "label": "RCMC", "number": "", "issuer": "", "checkUrl": "" }
   ],
-  "customDomainReady": false,
+  "customDomain": "vixara.in",
   "factsChecked": "2026-12-30"
 }
