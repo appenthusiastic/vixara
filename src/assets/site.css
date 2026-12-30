@@ -2,7 +2,7 @@
 @font-face{font-family:Hind;src:url(fonts/hind-400.woff2) format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:Hind;src:url(fonts/hind-500.woff2) format("woff2");font-weight:500;font-display:swap}
 @font-face{font-family:Hind;src:url(fonts/hind-600.woff2) format("woff2");font-weight:600;font-display:swap}
-:root{color-scheme:light;--rani:#a30b4b;--rani-deep:#7d0538;--peacock:#0a4f59;--haldi:#ffc53a;--ink:#22141b;--soft:#665560;--line:#e2d5db;--blush:#fbeff4;--mist:#e8f2f2}
+:root{color-scheme:light;--note:url(note.svg);--rani:#a30b4b;--rani-deep:#7d0538;--peacock:#0a4f59;--haldi:#ffc53a;--ink:#22141b;--soft:#665560;--line:#e2d5db;--blush:#fbeff4;--mist:#e8f2f2}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:100px;-webkit-text-size-adjust:100%}
 body{margin:0;background:#fff;color:var(--ink);font:17px/1.6 Hind,"Noto Sans Arabic",system-ui,sans-serif;overflow-x:clip}
@@ -38,7 +38,7 @@ nav.main a:hover:not(.btn),nav.main a[aria-current]{color:var(--rani);text-decor
 /* hero */
 .engraved,.phead,.routes{position:relative;overflow-x:clip;isolation:isolate;background:var(--rani);color:#fff}
 /* banknote-style engraving; drawn by tools/note.py */
-.engraved::before,.phead::before,.routes::before{content:"";position:absolute;inset:0;z-index:-1;background:url(note.svg) 50% 0/960px;opacity:.7}
+.engraved::before,.phead::before,.routes::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--note) 50% 0/960px;opacity:.7}
 .phead::before{background-position:100% -120px;opacity:.7}
 .routes::before{opacity:.6}
 .hero{color:#fff}.hero .wrap>div,.j-view{position:relative}
@@ -59,6 +59,17 @@ header.top .btn{border-radius:12px}
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.glass,.glass.deep{background:var(--rani-deep)}header.top{background:#fff}}
 @media(prefers-reduced-transparency:reduce){.glass,.glass.deep{background:var(--rani-deep);-webkit-backdrop-filter:none;backdrop-filter:none}header.top{background:#fff;-webkit-backdrop-filter:none;backdrop-filter:none}}
 @media(max-width:600px){.glass{padding:22px 18px;border-radius:18px}}
+/* clear glass for page headings: little blur, bent edge, bright rim */
+.phead .glass{--r:38px;border:0;border-radius:var(--r);padding:38px 44px 40px;background:linear-gradient(95deg,rgb(112 0 50/.7),rgb(112 0 50/.58) 50%,rgb(255 255 255/.06) 80%);-webkit-backdrop-filter:blur(1.3px) saturate(1.08);backdrop-filter:blur(1.3px) saturate(1.08);box-shadow:0 26px 50px -18px rgb(45 0 20/.7),0 4px 12px rgb(45 0 20/.28),inset 0 0 26px rgb(255 255 255/.16),inset 0 14px 18px -12px rgb(255 255 255/.5),inset 0 -14px 18px -13px rgb(255 255 255/.34)}
+.phead .glass::before,.phead .glass::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+/* the pattern, enlarged and shifted, so the edge seems to bend it */
+.phead .glass::before{z-index:-1;padding:13px;background:linear-gradient(rgb(255 255 255/.1) 0 0),var(--note) 38% -64px/1240px,var(--rani);opacity:.85}
+.phead .glass::after{padding:2px;background:conic-gradient(from 300deg at 50% 50%,#fff,rgb(255 255 255/.95) 12%,rgb(255 255 255/.3) 24%,rgb(255 255 255/.22) 38%,#fff 52%,rgb(255 255 255/.85) 60%,rgb(255 255 255/.28) 74%,rgb(255 255 255/.4) 88%,#fff)}
+.phead .glass h1,.phead .glass p{text-shadow:0 1px 10px rgb(70 0 30/.55)}
+@supports (corner-shape:squircle){.phead .glass{--r:58px;corner-shape:squircle}.phead .glass::before,.phead .glass::after{corner-shape:squircle}}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.phead .glass{background:rgb(112 0 50/.88)}}
+@media(prefers-reduced-transparency:reduce){.phead .glass{background:var(--rani-deep);-webkit-backdrop-filter:none;backdrop-filter:none}.phead .glass::before{display:none}}
+@media(max-width:760px){.phead .glass{--r:30px;padding:28px 24px;background:linear-gradient(rgb(112 0 50/.62),rgb(112 0 50/.5))}.phead .glass::before{padding:9px}}
 /* journey */
 .journey{color:#fff}
 .j-view{height:clamp(230px,31vw,430px);overflow:hidden;position:relative}
